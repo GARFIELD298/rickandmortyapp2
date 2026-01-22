@@ -1,0 +1,162 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Verdana;
+  background: #0b132b;
+  color: white;
+}
+
+/* HEADER */
+header {
+  padding: 15px;
+  background: #222;
+}
+
+header input {
+  width: 100%;
+  padding: 8px;
+  border-radius: 6px;
+  border: none;
+}
+
+/* CONTENEDOR */
+.container {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 20px;
+  padding: 20px;
+}
+
+/* CARD */
+.card {
+  perspective: 1200px;
+}
+
+/* INTERIOR */
+.card-inner {
+  position: relative;
+  width: 100%;
+  height: 360px;
+  transform-style: preserve-3d;
+  transition: transform 0.8s ease;
+}
+
+.card.flip .card-inner {
+  transform: rotateY(180deg);
+}
+
+/* CARAS */
+.card-front,
+.card-back {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border-radius: 14px;
+  padding: 15px;
+  text-align: center;
+  backface-visibility: hidden;
+  background: linear-gradient(145deg, #1e1e2f, #111827);
+}
+
+/* 🔥 CAMBIO AQUI: FONDO TRASERO */
+.card-back {
+  transform: rotateY(180deg);
+  background: #020617; /* azul muy oscuro para alto contraste */
+  border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+/* IMAGEN */
+.card img {
+  width: 100%;
+  border-radius: 12px;
+  margin: 10px 0;
+}
+
+/* BOTONES */
+button {
+  margin-top: 10px;
+  padding: 8px 14px;
+  border-radius: 8px;
+  border: none;
+  background: #00bcd4;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+/* RESPONSIVE */
+@media (max-width: 600px) {
+  .card-inner {
+    height: 380px;
+  }
+}
+
+/* CONTORNO NEÓN BASE */
+.card {
+  position: relative;
+  border-radius: 16px;
+  animation: neonPulse 2.5s infinite alternate;
+}
+
+.card::before {
+  content: "";
+  position: absolute;
+  inset: -3px;
+  border-radius: 18px;
+  z-index: -1;
+  filter: blur(10px);
+  opacity: 0.8;
+}
+
+/* VIVO → VERDE NEÓN */
+.card.alive::before {
+  background: #00ff88;
+  box-shadow: 0 0 15px #00ff88, 0 0 30px #00ff88;
+}
+
+/* MUERTO → ROJO NEÓN */
+.card.dead::before {
+  background: #ff0033;
+  box-shadow: 0 0 15px #ff0033, 0 0 30px #ff0033;
+}
+
+/* DESCONOCIDO → MORADO NEÓN */
+.card.unknown::before {
+  background: #a855f7;
+  box-shadow: 0 0 15px #a855f7, 0 0 30px #a855f7;
+}
+
+@keyframes neonPulse {
+  from {
+    filter: drop-shadow(0 0 6px currentColor);
+  }
+  to {
+    filter: drop-shadow(0 0 16px currentColor);
+  }
+}
+
+/* FONDO ANIMADO */
+body {
+  font-family: Verdana;
+  color: white;
+  min-height: 100vh;
+  overflow-x: hidden;
+
+  background: linear-gradient(
+    120deg,
+    #0a1aff,
+    #1e3aff,
+    #0a1aff
+  );
+  background-size: 300% 300%;
+  animation: fondoGiro 15s linear infinite;
+}
+
+@keyframes fondoGiro {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
